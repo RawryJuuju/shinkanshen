@@ -10,7 +10,3 @@ dist/
 .baseline/
 coverage/
 *.tsbuildinfo
-
-
-
-

@@ -75,11 +75,11 @@ export function Features() {
                 <div>
                   <h3 className="font-display text-xl font-bold">Open source. Tested. MIT.</h3>
                   <p className="text-sm text-slate-400">
-                    Solidity 0.8 · OpenZeppelin 5 · 22 automated tests covering reward math, access control and edge cases.
+                    Solidity 0.8 · OpenZeppelin 5 · 24 automated tests covering reward math, access control and edge cases.
                   </p>
                 </div>
               </div>
-              <a className="btn-secondary" href="https://github.com/Juujuarch/shinkanshen" target="_blank" rel="noreferrer">
+              <a className="btn-secondary" href="https://github.com/RawryJuuju/shinkanshen" target="_blank" rel="noreferrer">
                 <GithubIcon width={18} height={18} /> View the code
               </a>
             </SpotlightCard>
