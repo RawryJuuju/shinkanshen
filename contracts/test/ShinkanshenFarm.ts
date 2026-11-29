@@ -325,6 +325,55 @@ describe("ShinkanshenFarm", async function () {
         "ZeroAmount",
       );
     });
+
+    it("aggregates pending rewards for every pool in a single call", async function () {
+      const { farm } = await networkHelpers.loadFixture(deployFarm);
+      const t0 = await time.latest();
+
+      await time.setNextBlockTimestamp(t0 + 10);
+      await farm.write.deposit([LP_PID, parseEther("100")], { account: alice.account });
+      await time.setNextBlockTimestamp(t0 + 20);
+      await farm.write.deposit([SHK_PID, parseEther("400")], { account: alice.account });
+
+      await time.increaseTo(t0 + 120);
+      const rewards = await farm.read.pendingRewards([alice.account.address]);
+      // Emissions are 1 SHK/s split 300/400 to the LP pool and 100/400 to the SHK
+      // pool: 110 s in the LP pool (82.5) and 100 s in the SHK pool (25).
+      assert.deepEqual(rewards, [parseEther("25"), parseEther("82.5")]);
+
+      // The batch view agrees with the single-pool view, pool by pool.
+      assert.equal(await farm.read.pendingReward([SHK_PID, alice.account.address]), rewards[0]);
+      assert.equal(await farm.read.pendingReward([LP_PID, alice.account.address]), rewards[1]);
+
+      // Accounts with no stake get a zero-filled array rather than a revert.
+      assert.deepEqual(await farm.read.pendingRewards([bob.account.address]), [0n, 0n]);
+    });
+
+    it("leaves forfeited emergencyWithdraw rewards to the remaining stakers", async function () {
+      const { farm } = await networkHelpers.loadFixture(deployFarm);
+      const t0 = await time.latest();
+
+      await time.setNextBlockTimestamp(t0 + 10);
+      await farm.write.deposit([LP_PID, parseEther("100")], { account: alice.account });
+      await time.setNextBlockTimestamp(t0 + 20);
+      await farm.write.deposit([LP_PID, parseEther("100")], { account: bob.account });
+
+      // Alice forfeits everything she accrued after Bob joined (37.5 SHK) and the
+      // pool is deliberately not settled on her exit, so her share keeps accruing
+      // to Bob: 200 s at 0.75 SHK/s = 150, against 112.5 for a fair split.
+      // This is intended: emergencyWithdraw must work without settling (and
+      // therefore without minting).
+      await time.setNextBlockTimestamp(t0 + 120);
+      await viem.assertions.emitWithArgs(
+        farm.write.emergencyWithdraw([LP_PID], { account: alice.account }),
+        farm,
+        "EmergencyWithdraw",
+        [ALICE, LP_PID, parseEther("100")],
+      );
+
+      await time.increaseTo(t0 + 220);
+      assert.equal(await farm.read.pendingReward([LP_PID, bob.account.address]), parseEther("150"));
+    });
   });
 
   describe("emission schedule", function () {

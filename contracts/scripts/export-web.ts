@@ -1,11 +1,19 @@
 /**
  * Copies contract ABIs and Ignition deployment addresses into the web app.
- * Run after `hardhat build` / `hardhat ignition deploy`:  node scripts/export-web.ts
+ * Run after `hardhat build` / `hardhat ignition deploy`:
+ *
+ *   node scripts/export-web.ts            # tolerant: warn and skip bad entries
+ *   node scripts/export-web.ts --strict   # fail on incomplete/absent deployments
+ *
+ * Addresses are written EIP-55 checksummed and chains sorted numerically so the
+ * generated file is stable across runs and diff-friendly.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { getAddress, isAddress } from "viem";
 
+const strict = process.argv.includes("--strict");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "..", "web", "src", "contracts");
 mkdirSync(outDir, { recursive: true });
@@ -36,14 +44,38 @@ if (existsSync(deploymentsDir)) {
     const match = /^chain-(\d+)$/.exec(entry);
     const addressesFile = join(deploymentsDir, entry, "deployed_addresses.json");
     if (!match || !existsSync(addressesFile)) continue;
+
     const addresses: Record<string, string> = JSON.parse(readFileSync(addressesFile, "utf8"));
     const find = (contract: string) =>
       Object.entries(addresses).find(([key]) => key.endsWith(`#${contract}`))?.[1];
     const token = find("ShinkanshenToken");
     const farm = find("ShinkanshenFarm");
-    if (token && farm) deployments[match[1]] = { token, farm };
+
+    if (!token || !farm) {
+      // A half-finished deployment is worth a warning, but it must not block
+      // exporting the networks that did complete.
+      console.warn(`[export-web] ${entry}: missing ${!token ? "ShinkanshenToken" : "ShinkanshenFarm"} address; skipping`);
+      continue;
+    }
+    if (!isAddress(token) || !isAddress(farm)) {
+      console.warn(`[export-web] ${entry}: invalid address (token=${token}, farm=${farm}); skipping`);
+      continue;
+    }
+
+    deployments[match[1]] = { token: getAddress(token), farm: getAddress(farm) };
   }
 }
-writeFileSync(deploymentsFile, `${JSON.stringify(deployments, null, 2)}\n`);
 
-console.log(`Exported ${artifacts.length} ABIs and deployments for chains [${Object.keys(deployments).join(", ")}] to ${outDir}`);
+const sorted = Object.fromEntries(
+  Object.entries(deployments).sort(([a], [b]) => Number(a) - Number(b)),
+);
+writeFileSync(deploymentsFile, `${JSON.stringify(sorted, null, 2)}\n`);
+
+const chainIds = Object.keys(sorted);
+if (chainIds.length === 0 && strict) {
+  throw new Error("No deployments found in ignition/deployments; nothing to export.");
+}
+
+console.log(
+  `Exported ${artifacts.length} ABIs and deployments for chains [${chainIds.join(", ") || "none"}] to ${outDir}`,
+);

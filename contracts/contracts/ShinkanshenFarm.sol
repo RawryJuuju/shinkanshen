@@ -87,14 +87,20 @@ contract ShinkanshenFarm is Ownable2Step, ReentrancyGuard {
     /// @notice SHK claimable by `account` in pool `pid` as of the current block.
     function pendingReward(uint256 pid, address account) external view returns (uint256) {
         _requireValidPool(pid);
-        PoolInfo storage pool = poolInfo[pid];
-        UserInfo storage user = userInfo[pid][account];
+        return _pendingReward(poolInfo[pid], userInfo[pid][account]);
+    }
 
-        uint256 accRewardPerShare = pool.accRewardPerShare;
-        if (block.timestamp > pool.lastRewardTime && pool.totalStaked != 0) {
-            accRewardPerShare += (_poolReward(pool) * ACC_PRECISION) / pool.totalStaked;
+    /// @notice SHK claimable by `account` across every pool, in `poolInfo` order.
+    /// @dev    Batch helper for the dApp, which otherwise needs one `pendingReward`
+    ///         call per pool. Every pool is evaluated against the same remaining
+    ///         mintable supply, so the sum can be marginally optimistic when the
+    ///         cap is nearly reached and several pools would be settled together.
+    function pendingRewards(address account) external view returns (uint256[] memory rewards) {
+        uint256 length = poolInfo.length;
+        rewards = new uint256[](length);
+        for (uint256 pid = 0; pid < length; ++pid) {
+            rewards[pid] = _pendingReward(poolInfo[pid], userInfo[pid][account]);
         }
-        return (user.amount * accRewardPerShare) / ACC_PRECISION - user.rewardDebt;
     }
 
     // ---------------------------------------------------------------------
@@ -259,6 +265,15 @@ contract ShinkanshenFarm is Ownable2Step, ReentrancyGuard {
         uint256 reward = (elapsed * rewardPerSecond * pool.allocPoint) / totalAllocPoint;
         uint256 mintable = rewardToken.remainingMintableSupply();
         return reward > mintable ? mintable : reward;
+    }
+
+    /// @dev Pending reward for one user/pool pair, computed without touching state.
+    function _pendingReward(PoolInfo storage pool, UserInfo storage user) internal view returns (uint256) {
+        uint256 accRewardPerShare = pool.accRewardPerShare;
+        if (block.timestamp > pool.lastRewardTime && pool.totalStaked != 0) {
+            accRewardPerShare += (_poolReward(pool) * ACC_PRECISION) / pool.totalStaked;
+        }
+        return (user.amount * accRewardPerShare) / ACC_PRECISION - user.rewardDebt;
     }
 
     function _payPending(uint256 pid, PoolInfo storage pool, UserInfo storage user) internal {
