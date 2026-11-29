@@ -2,16 +2,23 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master, main]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
+env:
+  CI: "true"
+
 jobs:
-  verify:
-    name: Test, typecheck, lint, build
+  contracts:
+    name: Contracts · compile, test, size
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -19,14 +26,70 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Contract tests
-        run: pnpm test
+
+      - name: Compile
+        run: pnpm --filter @shinkanshen/contracts build
+
+      - name: Test
+        run: pnpm --filter @shinkanshen/contracts test
+
       - name: Typecheck
-        run: pnpm -r typecheck
-      - name: Lint web
+        run: pnpm --filter @shinkanshen/contracts typecheck
+
+      # A contract that grows past EIP-170 only fails at deployment time, so
+      # guard it here.
+      - name: Contract size (EIP-170)
+        run: pnpm --filter @shinkanshen/contracts size
+
+  web:
+    name: Web · lint, test, typecheck, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
         run: pnpm --filter @shinkanshen/web lint
+
+      - name: Unit tests
+        run: pnpm --filter @shinkanshen/web test
+
+      - name: Typecheck
+        run: pnpm --filter @shinkanshen/web typecheck
+
       - name: Build
+        run: pnpm --filter @shinkanshen/web build
+        env:
+          VITE_APP_VERSION: ${{ github.sha }}
+
+  integration:
+    name: Workspace · build + install sanity
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # `pnpm -r build` is what a contributor runs before pushing; if the
+      # workspace graph or a filter name breaks, this catches it.
+      - name: Build all packages
         run: pnpm build
+
+      # The web app consumes generated ABIs + addresses; make sure the export
+      # script still runs against a fresh build.
+      - name: Export contract artifacts to the web app
+        run: pnpm export:web

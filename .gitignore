@@ -6,6 +6,7 @@ dist/
 *.log
 .DS_Store
 
-
-
-
+# Local verification output
+.baseline/
+coverage/
+*.tsbuildinfo

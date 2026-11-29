@@ -8,10 +8,12 @@
     "build": "hardhat build",
     "test": "hardhat test",
     "typecheck": "hardhat build && tsc --noEmit",
+    "size": "hardhat build && node scripts/check-size.ts",
+    "clean": "hardhat clean",
     "chain": "hardhat node --network localnode",
-    "deploy:local": "hardhat ignition deploy ignition/modules/ShinkanshenLocal.ts --network localhost --reset && node scripts/export-web.ts",
-    "deploy:bscTestnet": "hardhat ignition deploy ignition/modules/Shinkanshen.ts --network bscTestnet --parameters ignition/parameters/bscTestnet.json && node scripts/export-web.ts",
-    "deploy:bsc": "hardhat ignition deploy ignition/modules/Shinkanshen.ts --network bsc --parameters ignition/parameters/bsc.json && node scripts/export-web.ts",
+    "deploy:local": "hardhat ignition deploy ignition/modules/ShinkanshenLocal.ts --network localhost --reset && node scripts/export-web.ts --strict",
+    "deploy:bscTestnet": "hardhat ignition deploy ignition/modules/Shinkanshen.ts --network bscTestnet --parameters ignition/parameters/bscTestnet.json && node scripts/export-web.ts --strict",
+    "deploy:bsc": "hardhat ignition deploy ignition/modules/Shinkanshen.ts --network bsc --parameters ignition/parameters/bsc.json && node scripts/export-web.ts --strict",
     "export:web": "hardhat build && node scripts/export-web.ts"
   },
   "devDependencies": {

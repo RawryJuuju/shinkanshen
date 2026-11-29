@@ -5,7 +5,7 @@ import { hardhat } from 'wagmi/chains'
 import { mockBep20Abi, shinkanshenFarmAbi, type Deployment } from '../contracts'
 import { usePoolPosition, useTokenMeta, type PoolInfo } from '../hooks/useFarm'
 import { useTx } from '../hooks/useTx'
-import { aprPercent, formatAmount, formatPercent, parseAmount, perDay, poolRewardPerSecond, poolShare } from '../lib/format'
+import { aprPercent, formatAmount, formatPercent, parseAmount, perDay, poolRewardPerSecond, poolShare, shareOf } from '../lib/format'
 import type { SupportedChainId } from '../wagmi'
 import { AmountInput } from './AmountInput'
 import { TxStatus } from './TxStatus'
@@ -36,8 +36,7 @@ export function PoolCard({ deployment, chainId, chain, pid, pool, rewardPerSecon
   const poolRate = poolRewardPerSecond(rewardPerSecond, pool.allocPoint, totalAllocPoint)
   const share = poolShare(pool.allocPoint, totalAllocPoint)
   const apr = isShkPool ? aprPercent(poolRate, pool.totalStaked) : undefined
-  const userShare =
-    position.staked !== undefined && pool.totalStaked > 0n ? Number((position.staked * 10_000n) / pool.totalStaked) / 100 : undefined
+  const userShare = shareOf(position.staked, pool.totalStaked)
   const retired = pool.allocPoint === 0n
 
   const canAct = account !== undefined && !wrongNetwork && !tx.busy

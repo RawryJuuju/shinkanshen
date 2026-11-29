@@ -1,4 +1,5 @@
 import type { LiveFarm } from '../../pages/Landing'
+import { env } from '../../config/env'
 import { Link } from '../Link'
 import { Logo } from '../Logo'
 import { ArrowIcon, GithubIcon } from './Icons'
@@ -39,7 +40,7 @@ export function Footer({ live }: { live: LiveFarm }) {
               <div className="label-xs mb-3">Developers</div>
               <ul className="space-y-2 text-slate-400">
                 <li>
-                  <a className="inline-flex items-center gap-1.5 hover:text-white" href="https://github.com/Juujuarch/shinkanshen" target="_blank" rel="noreferrer">
+                  <a className="inline-flex items-center gap-1.5 hover:text-white" href="https://github.com/RawryJuuju/shinkanshen" target="_blank" rel="noreferrer">
                     <GithubIcon width={14} height={14} /> GitHub
                   </a>
                 </li>
@@ -61,7 +62,7 @@ export function Footer({ live }: { live: LiveFarm }) {
           </div>
         </div>
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/5 pt-6 font-mono text-[11px] tracking-[0.2em] text-slate-600 uppercase">
-          <span>© {YEAR} Shinkanshen · MIT</span>
+          <span>© {YEAR} Shinkanshen · MIT · build {env.appVersion}</span>
           <span>新幹線 · Built on BNB Smart Chain</span>
         </div>
       </div>

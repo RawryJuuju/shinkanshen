@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Keep Windows-only tooling files usable on checkouts that need CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
