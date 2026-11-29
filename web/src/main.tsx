@@ -7,17 +7,35 @@ import { createRoot } from 'react-dom/client'
 import { WagmiProvider } from 'wagmi'
 
 import App from './App.tsx'
+import { ConfigNotice } from './components/ConfigNotice.tsx'
+import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import './index.css'
 import { config } from './wagmi.ts'
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // One retry covers transient RPC hiccups without stalling the dashboard.
+      retry: 1,
+      staleTime: 4_000,
+      gcTime: 5 * 60_000,
+      refetchOnWindowFocus: false,
+    },
+  },
+})
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')
+if (!container) throw new Error('index.html is missing the #root element')
+
+createRoot(container).render(
   <StrictMode>
-    <WagmiProvider config={config}>
-      <QueryClientProvider client={queryClient}>
-        <App />
-      </QueryClientProvider>
-    </WagmiProvider>
+    <ErrorBoundary>
+      <WagmiProvider config={config}>
+        <QueryClientProvider client={queryClient}>
+          <ConfigNotice />
+          <App />
+        </QueryClientProvider>
+      </WagmiProvider>
+    </ErrorBoundary>
   </StrictMode>,
 )

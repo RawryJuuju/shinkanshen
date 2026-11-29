@@ -17,7 +17,7 @@ type Props = {
 
 export function Dashboard({ deployment, chainId, chain, account, wrongNetwork }: Props) {
   const overview = useFarmOverview(deployment, chainId)
-  const rewards = useAccountRewards(deployment, chainId, overview.pools?.length ?? 0, account)
+  const rewards = useAccountRewards(deployment, chainId, account)
 
   if (overview.error) {
     return (

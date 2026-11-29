@@ -12,6 +12,11 @@ export type PoolInfo = {
   totalStaked: bigint
 }
 
+/** Refresh cadence per data class: pool config rarely changes, positions do. */
+const OVERVIEW_REFETCH_MS = 15_000
+const POSITION_REFETCH_MS = 5_000
+const TOKEN_META_STALE_MS = Number.POSITIVE_INFINITY
+
 export function useFarmOverview(deployment: Deployment | undefined, chainId: SupportedChainId) {
   const farm = { address: deployment?.farm ?? zeroAddress, abi: shinkanshenFarmAbi, chainId } as const
   const token = { address: deployment?.token ?? zeroAddress, abi: shinkanshenTokenAbi, chainId } as const
@@ -26,7 +31,7 @@ export function useFarmOverview(deployment: Deployment | undefined, chainId: Sup
       { ...token, functionName: 'MAX_SUPPLY' },
     ],
     allowFailure: false,
-    query: { enabled: deployment !== undefined, refetchInterval: 15_000 },
+    query: { enabled: deployment !== undefined, refetchInterval: OVERVIEW_REFETCH_MS },
   })
 
   const [pools, rewardPerSecond, totalAllocPoint, startTime, totalSupply, maxSupply] = query.data ?? []
@@ -52,7 +57,7 @@ export function useTokenMeta(token: Address, chainId: SupportedChainId) {
       { ...base, functionName: 'decimals' },
     ],
     allowFailure: false,
-    query: { staleTime: Number.POSITIVE_INFINITY },
+    query: { staleTime: TOKEN_META_STALE_MS },
   })
   const [symbol, name, decimals] = query.data ?? []
   return { symbol, name, decimals, isLoading: query.isLoading }
@@ -75,7 +80,7 @@ export function usePoolPosition(params: {
       { address: deployment.farm, abi: shinkanshenFarmAbi, chainId, functionName: 'pendingReward', args: [pid, owner] },
     ],
     allowFailure: false,
-    query: { enabled: account !== undefined, refetchInterval: 5_000 },
+    query: { enabled: account !== undefined, refetchInterval: POSITION_REFETCH_MS },
   })
   const [balance, allowance, userInfo, pending] = query.data ?? []
   return {
@@ -88,30 +93,36 @@ export function usePoolPosition(params: {
   }
 }
 
-export function useAccountRewards(deployment: Deployment, chainId: SupportedChainId, poolCount: number, account: Address | undefined) {
+/**
+ * Wallet-level SHK balance plus claimable rewards for every pool in one call,
+ * using the farm's batch `pendingRewards` view instead of one call per pool.
+ */
+export function useAccountRewards(deployment: Deployment, chainId: SupportedChainId, account: Address | undefined) {
   const owner = account ?? zeroAddress
   const enabled = account !== undefined
+
   const balance = useReadContract({
     address: deployment.token,
     abi: shinkanshenTokenAbi,
     chainId,
     functionName: 'balanceOf',
     args: [owner],
-    query: { enabled, refetchInterval: 5_000 },
+    query: { enabled, refetchInterval: POSITION_REFETCH_MS },
   })
-  const pending = useReadContracts({
-    contracts: Array.from({ length: poolCount }, (_, pid) => ({
-      address: deployment.farm,
-      abi: shinkanshenFarmAbi,
-      chainId,
-      functionName: 'pendingReward' as const,
-      args: [BigInt(pid), owner] as const,
-    })),
-    allowFailure: false,
-    query: { enabled, refetchInterval: 5_000 },
+
+  const pending = useReadContract({
+    address: deployment.farm,
+    abi: shinkanshenFarmAbi,
+    chainId,
+    functionName: 'pendingRewards',
+    args: [owner],
+    query: { enabled, refetchInterval: POSITION_REFETCH_MS },
   })
+
   return {
     balance: balance.data,
+    pendingPerPool: pending.data,
     totalPending: pending.data?.reduce((sum, value) => sum + value, 0n),
+    isLoading: pending.isLoading,
   }
 }
