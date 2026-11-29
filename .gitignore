@@ -6,6 +6,11 @@ dist/
 *.log
 .DS_Store
 
+# Local verification output
+.baseline/
+coverage/
+*.tsbuildinfo
+
 # Hoplite sandbox runtime files (settings.json is committed)
 .hoplite/*
 !.hoplite/settings.json

@@ -7,16 +7,20 @@
   "type": "module",
   "packageManager": "pnpm@10.34.2",
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "pnpm": ">=10"
   },
   "scripts": {
+    "dev": "pnpm --filter @shinkanshen/web dev",
+    "dev:local": "node scripts/dev-local.mjs",
     "build": "pnpm -r build",
-    "test": "pnpm --filter @shinkanshen/contracts test",
+    "test": "pnpm --filter @shinkanshen/contracts test && pnpm --filter @shinkanshen/web test",
     "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @shinkanshen/web lint",
+    "size": "pnpm --filter @shinkanshen/contracts size",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
     "chain": "pnpm --filter @shinkanshen/contracts chain",
     "deploy:local": "pnpm --filter @shinkanshen/contracts deploy:local",
-    "export:web": "pnpm --filter @shinkanshen/contracts export:web",
-    "dev": "pnpm --filter @shinkanshen/web dev",
-    "dev:local": "node scripts/dev-local.mjs"
+    "export:web": "pnpm --filter @shinkanshen/contracts export:web"
   }
 }
