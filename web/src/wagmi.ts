@@ -1,25 +1,32 @@
-import { createConfig, http } from 'wagmi'
 import { bsc, bscTestnet, hardhat } from 'wagmi/chains'
+import { createConfig } from 'wagmi'
 import { injected } from 'wagmi/connectors'
 
-import { deployedChainIds } from './contracts'
+import { chains, transportFor } from './config/chains'
 
-// The local Hardhat chain only exists on a developer machine, so production builds never offer it.
-const allChains = [bsc, bscTestnet, ...(import.meta.env.DEV ? [hardhat] : [])] as const
-// Networks with a deployed farm come first so the app opens on a usable chain.
-export const chains = [...allChains].sort(
-  (a, b) => Number(deployedChainIds.includes(b.id)) - Number(deployedChainIds.includes(a.id)),
-) as unknown as typeof allChains
-export type SupportedChainId = (typeof chains)[number]['id']
+export { chains }
+export type { SupportedChainId } from './config/chains'
 
+/**
+ * One wagmi config for every supported network.
+ *
+ * - `transports` goes through `config/chains.ts`, which layers a `VITE_*_RPC_URL`
+ *   override in front of the public endpoints with `fallback`.
+ * - `batch.multicall` folds the dashboard's parallel reads into fewer RPC calls.
+ * - `pollingInterval` is 4 s: BSC produces ~3 s blocks, so rewards look live
+ *   without hammering the RPC.
+ */
 export const config = createConfig({
   chains,
   connectors: [injected()],
   transports: {
-    [bsc.id]: http(import.meta.env.VITE_BSC_RPC_URL || undefined),
-    [bscTestnet.id]: http(import.meta.env.VITE_BSC_TESTNET_RPC_URL || undefined),
-    [hardhat.id]: http('http://127.0.0.1:8545'),
+    [bsc.id]: transportFor(bsc.id),
+    [bscTestnet.id]: transportFor(bscTestnet.id),
+    [hardhat.id]: transportFor(hardhat.id),
   },
+  batch: { multicall: true },
+  pollingInterval: 4_000,
+  ssr: false,
 })
 
 declare module 'wagmi' {
