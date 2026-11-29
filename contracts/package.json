@@ -24,6 +24,6 @@
     "forge-std": "github:foundry-rs/forge-std#v1.17.0",
     "hardhat": "^3.21.2",
     "typescript": "~6.0.3",
-    "viem": "^2.57.16"
+    "viem": "^2.58.7"
   }
 }

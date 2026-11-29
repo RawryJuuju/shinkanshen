@@ -15,7 +15,7 @@ importers:
         version: 3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2)
       '@nomicfoundation/hardhat-toolbox-viem':
         specifier: ^5.0.7
-        version: 5.0.7(78c401230af01364f373b8759bba0032)
+        version: 5.0.7(226ec77f972e7213b1d0da443752095a)
       '@openzeppelin/contracts':
         specifier: ^5.6.1
         version: 5.6.1
@@ -32,8 +32,8 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
       viem:
-        specifier: ^2.57.16
-        version: 2.57.16(typescript@6.0.3)(zod@3.25.76)
+        specifier: ^2.58.7
+        version: 2.58.7(typescript@6.0.3)(zod@3.25.76)
 
   web:
     dependencies:
@@ -47,8 +47,8 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@tanstack/react-query':
-        specifier: ^5.106.1
-        version: 5.106.1(@types/react@19.3.0)(react@19.3.1)
+        specifier: ^5.108.4
+        version: 5.108.4(@types/react@19.3.0)(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -56,11 +56,11 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       viem:
-        specifier: ^2.57.16
-        version: 2.57.16(typescript@7.0.2)(zod@3.25.76)
+        specifier: ^2.58.7
+        version: 2.58.7(typescript@7.0.2)(zod@3.25.76)
       wagmi:
         specifier: ^3.7.11
-        version: 3.7.11(@tanstack/query-core@5.106.1)(@tanstack/react-query@5.106.1(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(viem@2.57.16(typescript@7.0.2)(zod@3.25.76))
+        version: 3.7.11(@tanstack/query-core@5.108.4)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(viem@2.58.7(typescript@7.0.2)(zod@3.25.76))
     devDependencies:
       '@tailwindcss/vite':
         specifier: ^4.3.4
@@ -112,6 +112,10 @@ packages:
 
   '@cto.af/wtf8@1.0.0':
     resolution: {integrity: sha512-qI0XnZxcj/FmASB8XXWqG49bSIzu0I/02deAjhnTni9IZ7KMRVlh8EFLE+mmJlMA169lET6rTCFhEsZSjOwlhA==}
+    engines: {node: '>=22'}
+
+  '@cto.af/wtf8@1.0.1':
+    resolution: {integrity: sha512-kl6pH/D6SOCqArCVBcx7E45urbzBAPNr4xkMMaRAjrFSeI3y/s2+x78x5H0/UNr6F4GCgdxooTutPCNRymVzMg==}
     engines: {node: '>=22'}
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -421,6 +425,9 @@ packages:
   '@nomicfoundation/hardhat-errors@3.1.4':
     resolution: {integrity: sha512-suljYEhspuHIueKISN//rflodtB8LFxvsNYvSSt0HwBPkZvuZMTuZ8pAIhye2sf3z5rRw+saKaK/+BMtdXZcGA==}
 
+  '@nomicfoundation/hardhat-errors@3.1.5':
+    resolution: {integrity: sha512-P7ipqHQqIyCIlfCv/104x6yRmjgXi+mXu2bqx+2wnkWnUtfaQKdGs9p/IFP64Zaty7IrlwR4ZJfRm5iQXJBJiA==}
+
   '@nomicfoundation/hardhat-ignition-viem@3.1.6':
     resolution: {integrity: sha512-ggjHftjDNLQPnHBMEtDcTafYJfTzqTMlorKlAWj0HunzwiDhC5p7ox2MuEGmZHqt2oVjrnPF5E+Dp3G0RlYRgg==}
     peerDependencies:
@@ -473,6 +480,9 @@ packages:
   '@nomicfoundation/hardhat-utils@5.1.1':
     resolution: {integrity: sha512-zd2M1c6Y1HADE+N1nYCX8jjkjrVSLcwTCd/5t9Jk6xvBcL+kjXPo+T0CewDTHQlkYb13AL5A7BIoHUPjZZJo4A==}
 
+  '@nomicfoundation/hardhat-utils@5.1.2':
+    resolution: {integrity: sha512-KA1s8zKGjf0YLQ5fK070NdzsJ4XGYYYcUW6zaugmSfjgmYxISXjbCWNHWryGz0EgJzU65UH6n3G2tNgKE+lGJQ==}
+
   '@nomicfoundation/hardhat-vendored@3.0.4':
     resolution: {integrity: sha512-RO8Otj1FvRvxJmXzkxh1vTwK/+cqSVPYLqY6RrWkmzHEEcxnAwAFsBYdW7xyTEyW/pVbSSNd2gs3aoGdGZaoNA==}
 
@@ -496,6 +506,11 @@ packages:
 
   '@nomicfoundation/hardhat-zod-utils@3.0.8':
     resolution: {integrity: sha512-BMg06ZY7HxfOW1FoUKlSs1QmYmqxPHRsihxl3DeRSiFO0UUDVPrVoVhlWRKUB99LGSVLDF+97wGfIlI49tKTYg==}
+    peerDependencies:
+      zod: ^3.23.8
+
+  '@nomicfoundation/hardhat-zod-utils@3.0.9':
+    resolution: {integrity: sha512-KSlTWx6mvOGr06aVs3RKoNE+UVdkEsLqMNpak5Ag+6ZqklBs+SOPJeLjjyuXcneBkf7Rwpa8qQdTSKDJx3Dt+Q==}
     peerDependencies:
       zod: ^3.23.8
 
@@ -882,11 +897,11 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/query-core@5.106.1':
-    resolution: {integrity: sha512-erYv/UACddcdgjOL2ixmFdK6tO/AVBeUcTCOtX2N51yZpDQ2U7KJ+xgB/bCNfsF3uoCDTqGHEEbDiFsIO9YUmQ==}
+  '@tanstack/query-core@5.108.4':
+    resolution: {integrity: sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==}
 
-  '@tanstack/react-query@5.106.1':
-    resolution: {integrity: sha512-ORDvJG/DSfmlFL9lQ8GDkE0VjtQbLeRDY7BL8xjKkQFGLfjFGfNWNuteWgPqA2gPJgLLuWfQ7IX0FlsHCJriyg==}
+  '@tanstack/react-query@5.108.4':
+    resolution: {integrity: sha512-GlTa94kfEKTVsbzXe58rFA3GZ0ZE7N1aFtbZAfOS3XxMv8YNn4C+8rsz40LorHLazdm5PsqCroWaYAR+ZkMXMQ==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -1161,6 +1176,10 @@ packages:
     resolution: {integrity: sha512-h4OqPnSvIEUNCxTNb9pwMZPKjhNKO9bkPwQJOR7d5oBIrZR/CO098atrLl4AkQmB1p3opCvo2UFt4fhRSWC/vQ==}
     engines: {node: '>=22'}
 
+  cbor2@2.4.2:
+    resolution: {integrity: sha512-fuz4FXnURAEvtFA8rS+3R85eSZAKZRL4vI9AU6eokOE1TghPsp7WZSh+VvB/3ltKaWZreWtjR/kahn/ogmsgsQ==}
+    engines: {node: '>=22'}
+
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
@@ -1227,6 +1246,10 @@ packages:
 
   fast-equals@6.2.2:
     resolution: {integrity: sha512-n+XqoarWCgcar0O3om3DeNYx6xTuLWGTUF1bRZ9iuO00tsPepzP1L4V7rqtxxZ4PEya34UCESReimFvxmEVwIA==}
+    engines: {node: '>=6.0.0'}
+
+  fast-equals@6.4.1:
+    resolution: {integrity: sha512-qHLxdeRmasP83VXLGXCyUh7D2bo2WFI/IEB+T0WSf3mwuTD2A5F+HQQmeF+UXCfuLPmqUNYcFJjwAN9JabA6+Q==}
     engines: {node: '>=6.0.0'}
 
   fdir@6.5.0:
@@ -1413,8 +1436,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ox@0.14.59:
-    resolution: {integrity: sha512-Y+DPEQScTEGKteQATjtytE1JRQ5cg1R2+DvYQ/lbhUCm/xS9n0Jnkkf2AqQyIntefQxs8xY6dZ+kyNZ7zf2FzA==}
+  ox@0.14.67:
+    resolution: {integrity: sha512-6v6UlwgsmiyTujZp0aVDuN8uIBAtl/QZadBADFRZ2zp1+CM9TqDzd+rPKJ5PYvWPlCvz8JvoO9dTr42+1PhBhA==}
     peerDependencies:
       typescript: '>=5.4.0'
     peerDependenciesMeta:
@@ -1596,8 +1619,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  viem@2.57.16:
-    resolution: {integrity: sha512-+4uaUw3NfkqjaqsZp8Zci94K33oc9rv7mIUgvPduJxsY/tI0ASi2YkaXoUVSBGfdIw/QPWuVnIf9LTFf35IoMg==}
+  viem@2.58.7:
+    resolution: {integrity: sha512-9s29POkcUOdlvEN5ePdBTBryhoEQE+ikXuuwjvJRqTc99yCMVkVqwvrjogYpTaJLo2rIrgOEjAglbdr6DCRdkg==}
     peerDependencies:
       mppx: '>=0.17.0'
       typescript: '>=5.0.4'
@@ -1773,6 +1796,8 @@ snapshots:
   '@adraffy/ens-normalize@1.11.1': {}
 
   '@cto.af/wtf8@1.0.0': {}
+
+  '@cto.af/wtf8@1.0.1': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -1980,15 +2005,19 @@ snapshots:
     dependencies:
       '@nomicfoundation/hardhat-utils': 5.1.1
 
-  '@nomicfoundation/hardhat-ignition-viem@3.1.6(@nomicfoundation/hardhat-ignition@3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2))(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76)))(@nomicfoundation/ignition-core@3.1.11)(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))':
+  '@nomicfoundation/hardhat-errors@3.1.5':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.4
+      '@nomicfoundation/hardhat-utils': 5.1.2
+
+  '@nomicfoundation/hardhat-ignition-viem@3.1.6(@nomicfoundation/hardhat-ignition@3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2))(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76)))(@nomicfoundation/ignition-core@3.1.11)(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))':
+    dependencies:
+      '@nomicfoundation/hardhat-errors': 3.1.5
       '@nomicfoundation/hardhat-ignition': 3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2)
       '@nomicfoundation/hardhat-verify': 3.1.4(hardhat@3.21.2)
-      '@nomicfoundation/hardhat-viem': 3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))
+      '@nomicfoundation/hardhat-viem': 3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))
       '@nomicfoundation/ignition-core': 3.1.11
       hardhat: 3.21.2
-      viem: 2.57.16(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.7(typescript@6.0.3)(zod@3.25.76)
 
   '@nomicfoundation/hardhat-ignition@3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2)':
     dependencies:
@@ -2008,16 +2037,16 @@ snapshots:
     dependencies:
       '@noble/ciphers': 2.4.0
       '@noble/hashes': 2.4.0
-      '@nomicfoundation/hardhat-errors': 3.1.4
-      '@nomicfoundation/hardhat-utils': 5.1.1
-      '@nomicfoundation/hardhat-zod-utils': 3.0.8(zod@3.25.76)
+      '@nomicfoundation/hardhat-errors': 3.1.5
+      '@nomicfoundation/hardhat-utils': 5.1.2
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       hardhat: 3.21.2
       zod: 3.25.76
 
   '@nomicfoundation/hardhat-network-helpers@3.0.12(hardhat@3.21.2)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.4
-      '@nomicfoundation/hardhat-utils': 5.1.1
+      '@nomicfoundation/hardhat-errors': 3.1.5
+      '@nomicfoundation/hardhat-utils': 5.1.2
       hardhat: 3.21.2
 
   '@nomicfoundation/hardhat-node-test-reporter@3.1.1':
@@ -2027,26 +2056,26 @@ snapshots:
 
   '@nomicfoundation/hardhat-node-test-runner@3.1.2(hardhat@3.21.2)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.4
+      '@nomicfoundation/hardhat-errors': 3.1.5
       '@nomicfoundation/hardhat-node-test-reporter': 3.1.1
-      '@nomicfoundation/hardhat-utils': 5.1.1
-      '@nomicfoundation/hardhat-zod-utils': 3.0.8(zod@3.25.76)
+      '@nomicfoundation/hardhat-utils': 5.1.2
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
       hardhat: 3.21.2
       zod: 3.25.76
 
-  '@nomicfoundation/hardhat-toolbox-viem@5.0.7(78c401230af01364f373b8759bba0032)':
+  '@nomicfoundation/hardhat-toolbox-viem@5.0.7(226ec77f972e7213b1d0da443752095a)':
     dependencies:
       '@nomicfoundation/hardhat-ignition': 3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2)
-      '@nomicfoundation/hardhat-ignition-viem': 3.1.6(@nomicfoundation/hardhat-ignition@3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2))(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76)))(@nomicfoundation/ignition-core@3.1.11)(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))
+      '@nomicfoundation/hardhat-ignition-viem': 3.1.6(@nomicfoundation/hardhat-ignition@3.1.9(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(hardhat@3.21.2))(@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2))(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76)))(@nomicfoundation/ignition-core@3.1.11)(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))
       '@nomicfoundation/hardhat-keystore': 3.1.2(hardhat@3.21.2)
       '@nomicfoundation/hardhat-network-helpers': 3.0.12(hardhat@3.21.2)
       '@nomicfoundation/hardhat-node-test-runner': 3.1.2(hardhat@3.21.2)
       '@nomicfoundation/hardhat-verify': 3.1.4(hardhat@3.21.2)
-      '@nomicfoundation/hardhat-viem': 3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))
-      '@nomicfoundation/hardhat-viem-assertions': 3.1.5(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76)))(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))
+      '@nomicfoundation/hardhat-viem': 3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))
+      '@nomicfoundation/hardhat-viem-assertions': 3.1.5(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76)))(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))
       '@nomicfoundation/ignition-core': 3.1.11
       hardhat: 3.21.2
-      viem: 2.57.16(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.7(typescript@6.0.3)(zod@3.25.76)
 
   '@nomicfoundation/hardhat-utils@5.1.1':
     dependencies:
@@ -2059,36 +2088,53 @@ snapshots:
       rfdc: 1.4.1
       undici: 7.30.2
 
+  '@nomicfoundation/hardhat-utils@5.1.2':
+    dependencies:
+      '@streamparser/json-node': 0.0.26
+      env-paths: 4.0.0
+      ethereum-cryptography: 3.2.0
+      fast-equals: 6.4.1
+      json-stream-stringify: 3.1.7
+      micro-eth-signer: 0.19.0
+      rfdc: 1.4.1
+      undici: 7.30.2
+
   '@nomicfoundation/hardhat-vendored@3.0.4': {}
 
   '@nomicfoundation/hardhat-verify@3.1.4(hardhat@3.21.2)':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.4
-      '@nomicfoundation/hardhat-utils': 5.1.1
-      '@nomicfoundation/hardhat-zod-utils': 3.0.8(zod@3.25.76)
-      cbor2: 2.4.1
+      '@nomicfoundation/hardhat-errors': 3.1.5
+      '@nomicfoundation/hardhat-utils': 5.1.2
+      '@nomicfoundation/hardhat-zod-utils': 3.0.9(zod@3.25.76)
+      cbor2: 2.4.2
       hardhat: 3.21.2
       zod: 3.25.76
 
-  '@nomicfoundation/hardhat-viem-assertions@3.1.5(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76)))(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))':
+  '@nomicfoundation/hardhat-viem-assertions@3.1.5(@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76)))(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.4
-      '@nomicfoundation/hardhat-utils': 5.1.1
-      '@nomicfoundation/hardhat-viem': 3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))
+      '@nomicfoundation/hardhat-errors': 3.1.5
+      '@nomicfoundation/hardhat-utils': 5.1.2
+      '@nomicfoundation/hardhat-viem': 3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))
       hardhat: 3.21.2
-      viem: 2.57.16(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.7(typescript@6.0.3)(zod@3.25.76)
 
-  '@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.57.16(typescript@6.0.3)(zod@3.25.76))':
+  '@nomicfoundation/hardhat-viem@3.1.0(hardhat@3.21.2)(viem@2.58.7(typescript@6.0.3)(zod@3.25.76))':
     dependencies:
-      '@nomicfoundation/hardhat-errors': 3.1.4
-      '@nomicfoundation/hardhat-utils': 5.1.1
+      '@nomicfoundation/hardhat-errors': 3.1.5
+      '@nomicfoundation/hardhat-utils': 5.1.2
       hardhat: 3.21.2
-      viem: 2.57.16(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.7(typescript@6.0.3)(zod@3.25.76)
 
   '@nomicfoundation/hardhat-zod-utils@3.0.8(zod@3.25.76)':
     dependencies:
       '@nomicfoundation/hardhat-errors': 3.1.4
       '@nomicfoundation/hardhat-utils': 5.1.1
+      zod: 3.25.76
+
+  '@nomicfoundation/hardhat-zod-utils@3.0.9(zod@3.25.76)':
+    dependencies:
+      '@nomicfoundation/hardhat-errors': 3.1.5
+      '@nomicfoundation/hardhat-utils': 5.1.2
       zod: 3.25.76
 
   '@nomicfoundation/ignition-core@3.1.11':
@@ -2340,11 +2386,11 @@ snapshots:
       tailwindcss: 4.3.4
       vite: 8.3.6(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
 
-  '@tanstack/query-core@5.106.1': {}
+  '@tanstack/query-core@5.108.4': {}
 
-  '@tanstack/react-query@5.106.1(@types/react@19.3.0)(react@19.3.1)':
+  '@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.106.1
+      '@tanstack/query-core': 5.108.4
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.0
@@ -2454,21 +2500,21 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
-  '@wagmi/connectors@8.2.4(@wagmi/core@3.6.9(@tanstack/query-core@5.106.1)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.57.16(typescript@7.0.2)(zod@3.25.76)))(typescript@7.0.2)(viem@2.57.16(typescript@7.0.2)(zod@3.25.76))':
+  '@wagmi/connectors@8.2.4(@wagmi/core@3.6.9(@tanstack/query-core@5.108.4)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.7(typescript@7.0.2)(zod@3.25.76)))(typescript@7.0.2)(viem@2.58.7(typescript@7.0.2)(zod@3.25.76))':
     dependencies:
-      '@wagmi/core': 3.6.9(@tanstack/query-core@5.106.1)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.57.16(typescript@7.0.2)(zod@3.25.76))
-      viem: 2.57.16(typescript@7.0.2)(zod@3.25.76)
+      '@wagmi/core': 3.6.9(@tanstack/query-core@5.108.4)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.7(typescript@7.0.2)(zod@3.25.76))
+      viem: 2.58.7(typescript@7.0.2)(zod@3.25.76)
     optionalDependencies:
       typescript: 7.0.2
 
-  '@wagmi/core@3.6.9(@tanstack/query-core@5.106.1)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.57.16(typescript@7.0.2)(zod@3.25.76))':
+  '@wagmi/core@3.6.9(@tanstack/query-core@5.108.4)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.7(typescript@7.0.2)(zod@3.25.76))':
     dependencies:
       eventemitter3: 5.0.1
       mipd: 0.0.7(typescript@7.0.2)
-      viem: 2.57.16(typescript@7.0.2)(zod@3.25.76)
+      viem: 2.58.7(typescript@7.0.2)(zod@3.25.76)
       zustand: 5.0.0(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(use-sync-external-store@1.4.0(react@19.3.1))
     optionalDependencies:
-      '@tanstack/query-core': 5.106.1
+      '@tanstack/query-core': 5.108.4
       typescript: 7.0.2
     transitivePeerDependencies:
       - '@types/react'
@@ -2507,6 +2553,10 @@ snapshots:
   cbor2@2.4.1:
     dependencies:
       '@cto.af/wtf8': 1.0.0
+
+  cbor2@2.4.2:
+    dependencies:
+      '@cto.af/wtf8': 1.0.1
 
   chai@6.3.0: {}
 
@@ -2604,6 +2654,8 @@ snapshots:
   expect-type@1.4.0: {}
 
   fast-equals@6.2.2: {}
+
+  fast-equals@6.4.1: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -2755,7 +2807,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ox@0.14.59(typescript@6.0.3)(zod@3.25.76):
+  ox@0.14.67(typescript@6.0.3)(zod@3.25.76):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -2770,7 +2822,7 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  ox@0.14.59(typescript@7.0.2)(zod@3.25.76):
+  ox@0.14.67(typescript@7.0.2)(zod@3.25.76):
     dependencies:
       '@adraffy/ens-normalize': 1.11.1
       '@noble/ciphers': 1.3.0
@@ -2971,7 +3023,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  viem@2.57.16(typescript@6.0.3)(zod@3.25.76):
+  viem@2.58.7(typescript@6.0.3)(zod@3.25.76):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -2979,7 +3031,7 @@ snapshots:
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@6.0.3)(zod@3.25.76)
       isows: 1.0.7(ws@8.21.0)
-      ox: 0.14.59(typescript@6.0.3)(zod@3.25.76)
+      ox: 0.14.67(typescript@6.0.3)(zod@3.25.76)
       ws: 8.21.0
     optionalDependencies:
       typescript: 6.0.3
@@ -2988,7 +3040,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  viem@2.57.16(typescript@7.0.2)(zod@3.25.76):
+  viem@2.58.7(typescript@7.0.2)(zod@3.25.76):
     dependencies:
       '@noble/curves': 1.9.1
       '@noble/hashes': 1.8.0
@@ -2996,7 +3048,7 @@ snapshots:
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@7.0.2)(zod@3.25.76)
       isows: 1.0.7(ws@8.21.0)
-      ox: 0.14.59(typescript@7.0.2)(zod@3.25.76)
+      ox: 0.14.67(typescript@7.0.2)(zod@3.25.76)
       ws: 8.21.0
     optionalDependencies:
       typescript: 7.0.2
@@ -3040,14 +3092,14 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  wagmi@3.7.11(@tanstack/query-core@5.106.1)(@tanstack/react-query@5.106.1(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(viem@2.57.16(typescript@7.0.2)(zod@3.25.76)):
+  wagmi@3.7.11(@tanstack/query-core@5.108.4)(@tanstack/react-query@5.108.4(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(viem@2.58.7(typescript@7.0.2)(zod@3.25.76)):
     dependencies:
-      '@tanstack/react-query': 5.106.1(@types/react@19.3.0)(react@19.3.1)
-      '@wagmi/connectors': 8.2.4(@wagmi/core@3.6.9(@tanstack/query-core@5.106.1)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.57.16(typescript@7.0.2)(zod@3.25.76)))(typescript@7.0.2)(viem@2.57.16(typescript@7.0.2)(zod@3.25.76))
-      '@wagmi/core': 3.6.9(@tanstack/query-core@5.106.1)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.57.16(typescript@7.0.2)(zod@3.25.76))
+      '@tanstack/react-query': 5.108.4(@types/react@19.3.0)(react@19.3.1)
+      '@wagmi/connectors': 8.2.4(@wagmi/core@3.6.9(@tanstack/query-core@5.108.4)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.7(typescript@7.0.2)(zod@3.25.76)))(typescript@7.0.2)(viem@2.58.7(typescript@7.0.2)(zod@3.25.76))
+      '@wagmi/core': 3.6.9(@tanstack/query-core@5.108.4)(@types/react@19.3.0)(immer@11.1.21)(react@19.3.1)(typescript@7.0.2)(use-sync-external-store@1.4.0(react@19.3.1))(viem@2.58.7(typescript@7.0.2)(zod@3.25.76))
       react: 19.3.1
       use-sync-external-store: 1.4.0(react@19.3.1)
-      viem: 2.57.16(typescript@7.0.2)(zod@3.25.76)
+      viem: 2.58.7(typescript@7.0.2)(zod@3.25.76)
     optionalDependencies:
       typescript: 7.0.2
     transitivePeerDependencies:
